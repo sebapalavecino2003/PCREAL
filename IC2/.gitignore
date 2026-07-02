@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+NodeAlert-Backend/venv/
+NodeAlert-Backend/.venv/
+
+# Node / Frontend
+NodeAlert-Frontend/node_modules/
+NodeAlert-Frontend/dist/
+
+# Django collected static
+NodeAlert-Backend/static/admin/
+NodeAlert-Backend/static/rest_framework/
+
+# IDE
+.vscode/
+.DS_Store
+
+# Firmware artifact (not part of deploy)
+NodeAlert-Firmware/
+
+# Planning docs
+.planning/
+
+# Misc
+IngenieriaEnComputacion2/
+docs/

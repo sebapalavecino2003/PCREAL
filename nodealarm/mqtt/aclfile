@@ -1,0 +1,3 @@
+user nodealert
+topic readwrite nodealert/nodes/#
+topic read nodealert/#

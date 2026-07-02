@@ -1,0 +1,91 @@
+services:
+  mosquitto:
+    build: ./mqtt
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mqtt/data:/mosquitto/data
+    environment:
+      - MQTT_PASSWORD=${MQTT_PASSWORD:-nodealert_secret}
+    networks:
+      - nodealert-net
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 1883 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./sqlite:/app/sqlite
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+      - MQTT_USER=nodealert
+      - MQTT_PASSWORD=${MQTT_PASSWORD:-nodealert_secret}
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    networks:
+      - nodealert-net
+    command: python manage.py runserver 0.0.0.0:8000
+
+  mqtt_listener:
+    build: ./backend
+    volumes:
+      - ./backend:/app
+      - ./sqlite:/app/sqlite
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+      - MQTT_USER=nodealert
+      - MQTT_PASSWORD=${MQTT_PASSWORD:-nodealert_secret}
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    networks:
+      - nodealert-net
+    command: python manage.py mqtt_listener
+    restart: unless-stopped
+
+  telemetry_cleanup:
+    build: ./backend
+    volumes:
+      - ./backend:/app
+      - ./sqlite:/app/sqlite
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+    depends_on:
+      mosquitto:
+        condition: service_started
+    networks:
+      - nodealert-net
+    command: >
+      sh -c "while true; do python manage.py cleanup_telemetry; sleep 86400; done"
+    restart: unless-stopped
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./dashboard:/app
+    environment:
+      - API_BASE_URL=http://backend:8000/api/
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - nodealert-net
+    command: streamlit run app.py --server.port 8501 --server.address 0.0.0.0
+
+networks:
+  nodealert-net:
+    driver: bridge

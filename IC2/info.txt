@@ -1,0 +1,16 @@
+Sí, el proyecto ya cumple todo eso. Resumen:
+1. Comunicación MQTT para IoT
+- ESP32 publica telemetría (TOPIC_TELEMETRY) y eventos (TOPIC_EVENTS)
+- Backend recibe con mqtt_subscriber.py (suscriptor)
+- Backend envía comandos con mqtt_publisher.py (publicador)
+- Broker Mosquitto corriendo en Docker (eclipse-mosquitto:2)
+2. Configuración propia de broker
+- IP del broker configurable en .env (MQTT_BROKER_IP)
+- Credenciales MQTT propias (mqtt_publisher, mqtt_subscriber, nodealert_esp32)
+- Puerto 1883 propio, no un servicio externo
+3. Suscriptores y publicadores
+Componente	Rol	Topic
+ESP32 firmware	Publicador	nodealert/{id}/telemetry
+ESP32 firmware	Publicador	nodealert/{id}/events
+mqtt_subscriber.py	Suscriptor	nodealert/+/telemetry
+mqtt_publisher.py	Publicador	nodealert/{id}/commands

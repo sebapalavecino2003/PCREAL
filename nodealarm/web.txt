@@ -1,0 +1,7 @@
+# URLs de cada servicio
+# Backend API:  http://localhost:8000/api/
+# Dashboard:    http://localhost:8501
+# Mosquitto:    localhost:1883 (MQTT)
+
+
+opencode -s ses_112d4a883ffeeNZqAjGWNaK3wR

@@ -1,0 +1,108 @@
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+yarn.lock
+package-lock.json
+
+# Compilación / Build
+dist/
+build/
+out/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.class
+*.jar
+*.war
+*.ear
+
+# Entorno y configuraciones locales
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+.settings/
+*.sublime-workspace
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Arduino / PlatformIO
+.pio/
+.pioenvs/
+.piolib/
+.vscode/extensions.json
+
+# Docker
+docker-compose.override.yml
+
+# Node / JS
+*.tsbuildinfo
+.eslintcache
+.cache
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Java / Gradle / Maven
+.gradle/
+build/
+target/
+*.class
+*.jar
+*.war
+
+# Vagrant
+.vagrant/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+
+# Secretos
+*.pem
+*.key
+*.cert
+secrets/
+
+# nodered - bases de datos runtime y configuraciones generadas
+nodered/data/*.db
+nodered/data/flows_cred.json
+nodered/data/.config.*
+nodered/mqtt/data/mosquitto.db
+
+# OrdenReparacion - base de datos SQLite
+OrdenReparacion/backend/db.sqlite3
+
+# nodealarm - venv y pytest cache
+nodealarm/backend/venv/
+nodealarm/backend/.pytest_cache/
